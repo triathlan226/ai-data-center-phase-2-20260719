@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3a66" />
+  <meta name="color-scheme" content="light" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Google 2026 Q2 財報快速點評｜CapEx、FCF 與 AI 投資</title>
+  <meta name="description" content="手機版 Alphabet 2026 Q2 財報解讀：Google Cloud 大爆發，但自由現金流轉負。看懂 Search、Gemini、CapEx、Backlog 與投資風險。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Google 財報：AI 賺到錢了，但現金流先變難看" />
+  <meta property="og:description" content="Cloud 年增 82%、Backlog 5,140 億美元；同季 FCF 轉負 59 億美元。這是危機，還是建設期代價？" />
+  <meta property="og:url" content="https://triathlan226.github.io/ai-data-center-phase-2-20260719/google-q2-2026/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --ink:#17202a;
+      --muted:#5f6b76;
+      --paper:#f5f7f9;
+      --card:#ffffff;
+      --line:#e1e7ec;
+      --navy:#0b3a66;
+      --blue:#1769aa;
+      --cyan:#0b7a83;
+      --green:#18794e;
+      --amber:#a65b00;
+      --red:#b42318;
+      --soft-blue:#edf5fb;
+      --soft-green:#edf8f2;
+      --soft-amber:#fff6e8;
+      --soft-red:#fff0ee;
+      --shadow:0 8px 24px rgba(19,45,68,.08);
+      --safe-top:env(safe-area-inset-top,0px);
+      --safe-bottom:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:var(--paper);
+      font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+      font-size:16px;
+      line-height:1.72;
+      padding-bottom:calc(72px + var(--safe-bottom));
+    }
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+    .wrap{max-width:760px;margin:0 auto;padding:calc(12px + var(--safe-top)) 12px 28px}
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border-radius:22px;
+      padding:24px 18px 20px;
+      color:#fff;
+      background:
+        radial-gradient(circle at 95% 0%,rgba(255,255,255,.18),transparent 38%),
+        linear-gradient(145deg,#082f52 0%,#0b4f82 55%,#0b7a83 100%);
+      box-shadow:0 16px 34px rgba(11,58,102,.22);
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-48px;bottom:-76px;
+      width:190px;height:190px;border-radius:50%;
+      border:22px solid rgba(255,255,255,.08);
+    }
+    .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;opacity:.9}
+    h1{font-size:1.78rem;line-height:1.3;margin:8px 0 10px;letter-spacing:-.035em}
+    .hero-lead{font-size:1rem;line-height:1.62;margin:0;max-width:34em}
+    .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+    .chip{font-size:.76rem;line-height:1.2;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.23)}
+    .verdict{
+      background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cyan);
+      border-radius:16px;padding:16px 15px;margin-top:13px;box-shadow:var(--shadow)
+    }
+    .verdict strong{display:block;font-size:1.14rem;line-height:1.5;margin-bottom:5px;color:var(--navy)}
+    .section{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px 15px;margin-top:13px;box-shadow:0 3px 14px rgba(19,45,68,.045);scroll-margin-top:14px}
+    h2{font-size:1.22rem;line-height:1.4;margin:0 0 12px;color:var(--navy);letter-spacing:-.02em}
+    h3{font-size:1.02rem;line-height:1.45;margin:0 0 6px;color:#173b55}
+    p{margin:8px 0}
+    .muted{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .stat{min-height:118px;border:1px solid var(--line);border-radius:14px;padding:13px 12px;background:#fbfcfd}
+    .stat .label{font-size:.78rem;color:var(--muted);line-height:1.35}
+    .stat .num{font-weight:900;font-size:1.45rem;line-height:1.2;margin-top:6px;color:var(--navy);letter-spacing:-.04em}
+    .stat .note{font-size:.76rem;color:var(--muted);line-height:1.38;margin-top:6px}
+    .stat.positive{background:var(--soft-green);border-color:#cfe8da}.stat.positive .num{color:var(--green)}
+    .stat.warning{background:var(--soft-amber);border-color:#f0d7b0}.stat.warning .num{color:var(--amber)}
+    .stat.negative{background:var(--soft-red);border-color:#f1cbc6}.stat.negative .num{color:var(--red)}
+    .formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin:12px 0 3px}
+    .formula-box{border-radius:12px;padding:12px 7px;text-align:center;background:var(--soft-blue);border:1px solid #d3e5f2;font-weight:800;line-height:1.35;font-size:.84rem}
+    .formula-box b{display:block;font-size:1.08rem;color:var(--navy);margin-top:5px}
+    .op{font-weight:900;color:var(--muted)}
+    .formula-box.result{background:var(--soft-red);border-color:#efc8c3;color:var(--red)}
+    .formula-box.result b{color:var(--red)}
+    .grid{display:grid;gap:10px}
+    .item{border:1px solid var(--line);border-radius:14px;padding:13px 12px;background:#fcfdfe}
+    .tag{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 8px;margin-bottom:6px}
+    .tag.good{color:var(--green);background:var(--soft-green)}
+    .tag.watch{color:var(--amber);background:var(--soft-amber)}
+    .tag.risk{color:var(--red);background:var(--soft-red)}
+    .meter{height:10px;border-radius:999px;background:#e9eef2;overflow:hidden;margin:8px 0 4px}
+    .meter span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .compare .item:first-child{background:var(--soft-green);border-color:#d3e9dd}
+    .compare .item:last-child{background:var(--soft-amber);border-color:#f0d7b0}
+    ul{margin:8px 0;padding-left:1.15em}
+    li{margin:6px 0}
+    .quote{margin:12px 0 3px;border-radius:15px;padding:15px;background:#eaf4f7;border:1px solid #cce1e6;color:#163d48;font-size:1.04rem;font-weight:800;line-height:1.6}
+    .track{counter-reset:track;display:grid;gap:8px}
+    .track .row{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;border-bottom:1px dashed var(--line);padding:10px 0}
+    .track .row:last-child{border-bottom:0}
+    .track .row:before{counter-increment:track;content:counter(track);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:.8rem;font-weight:900}
+    .small{font-size:.82rem;color:var(--muted);line-height:1.55}
+    details{border:1px solid var(--line);border-radius:13px;background:#fbfcfd;margin-top:9px;padding:0 12px}
+    summary{cursor:pointer;font-weight:800;color:var(--navy);padding:12px 0;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"＋";float:right;color:var(--blue)}
+    details[open] summary:after{content:"－"}
+    .source-list{padding:0 0 10px;margin:0;list-style:none}
+    .source-list li{padding:8px 0;border-top:1px solid var(--line);font-size:.83rem;line-height:1.55}
+    .disclaimer{font-size:.78rem;color:var(--muted);padding:14px 4px 2px;text-align:center}
+    .bottom{
+      position:fixed;left:0;right:0;bottom:0;z-index:20;
+      padding:8px 12px calc(8px + var(--safe-bottom));
+      background:rgba(245,247,249,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-top:1px solid rgba(210,220,228,.9)
+    }
+    .bottom-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+    .btn{border:1px solid #ccd7df;background:#fff;color:var(--navy);border-radius:12px;min-height:44px;padding:9px 8px;font-weight:800;font-size:.86rem;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+    .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:#17202a;color:#fff;border-radius:999px;padding:8px 14px;font-size:.8rem;transition:.2s;z-index:40;white-space:nowrap}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media (min-width:620px){
+      .wrap{padding-left:18px;padding-right:18px}.hero{padding:30px 28px 25px}h1{font-size:2.15rem}.stats{grid-template-columns:repeat(5,1fr)}.stat{min-height:136px}.stat .num{font-size:1.2rem}.grid.two{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:370px){
+      h1{font-size:1.55rem}.stat .num{font-size:1.27rem}.formula{grid-template-columns:1fr;gap:5px}.op{text-align:center}.formula-box{padding:9px}.compare{grid-template-columns:1fr}
+    }
+    @media print{.bottom,.toast{display:none}.wrap{max-width:100%;padding:0}.hero,.section,.verdict{box-shadow:none;break-inside:avoid}body{background:#fff;padding:0}}
+  </style>
+</head>
+<body>
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div class="eyebrow">ALPHABET 2026 Q2｜財報查核版</div>
+      <h1>Google AI 賺到錢了，<br>但現金流先變難看</h1>
+      <p class="hero-lead">Cloud 大爆發、Search 仍穩健；真正讓市場皺眉的，是 CapEx 再上修，以及上市後首度出現單季負自由現金流。</p>
+      <div class="meta">
+        <span class="chip">更新：2026/07/23</span>
+        <span class="chip">手機閱讀版</span>
+        <span class="chip">原始觀點：KP＋公開資料查核</span>
+      </div>
+    </header>
+
+    <div class="verdict">
+      <strong>一句話總評：營運很強，財報卻不算「乾淨」。</strong>
+      Google 已證明 AI 能帶來用量、Cloud 訂單與獲利；但市場仍在等它證明，龐大投資能否轉成足夠的自由現金流與資本報酬率。
+    </div>
+
+    <section class="section" id="numbers">
+      <h2>先看五個關鍵數字</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Search & other</div>
+          <div class="num">632.7億</div>
+          <div class="note">美元，年增約17%；穩健，但沒有超預期驚喜</div>
+        </div>
+        <div class="stat positive">
+          <div class="label">Google Cloud</div>
+          <div class="num">247.7億</div>
+          <div class="note">美元，年增82%，本季最大亮點</div>
+        </div>
+        <div class="stat positive">
+          <div class="label">Cloud Backlog</div>
+          <div class="num">5,140億</div>
+          <div class="note">美元，證明企業AI需求與長約動能強</div>
+        </div>
+        <div class="stat warning">
+          <div class="label">單季 CapEx</div>
+          <div class="num">449.2億</div>
+          <div class="note">美元，較去年同期幾乎倍增</div>
+        </div>
+        <div class="stat negative">
+          <div class="label">自由現金流 FCF</div>
+          <div class="num">−58.6億</div>
+          <div class="note">美元，上市後首度單季轉負</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fcf">
+      <h2>為什麼市場開始盯自由現金流？</h2>
+      <div class="formula" aria-label="自由現金流計算">
+        <div class="formula-box">營運現金流<b>390.7億</b></div>
+        <div class="op">－</div>
+        <div class="formula-box">資本支出<b>449.2億</b></div>
+        <div class="op">＝</div>
+        <div class="formula-box result">自由現金流<b>−58.6億</b></div>
+      </div>
+      <p>這不代表 Google 本業突然不賺錢，而是資料中心、伺服器、晶片與網路設備的建設速度，已經快過當季營運現金流。</p>
+      <p class="muted">市場的問題從「AI 有沒有人用？」改成「每花一美元，多久能賺回來？」</p>
+    </section>
+
+    <section class="section" id="business">
+      <h2>各業務怎麼看？</h2>
+      <div class="grid two">
+        <div class="item">
+          <span class="tag good">穩健</span>
+          <h3>搜尋：AI 暫時沒有打垮印鈔機</h3>
+          <p>Search & other 年增約17%。財報沒有看到 AI Overviews 與 AI Mode 對整體搜尋廣告造成明顯傷害。</p>
+          <p class="small">但「沒有明顯傷害」不等於完全沒有蠶食；流量、廣告價格與廣告覆蓋率可能互相抵銷。</p>
+        </div>
+        <div class="item">
+          <span class="tag good">明星</span>
+          <h3>Cloud：AI 投入開始變成企業訂單</h3>
+          <p>營收年增82%至247.7億美元，營業利益88.1億美元，部門利益率約35.6%。</p>
+          <div class="meter"><span style="width:82%"></span></div>
+          <p class="small">Cloud 年增 82%，遠高於成熟大型雲端業務常見速度。</p>
+        </div>
+        <div class="item">
+          <span class="tag good">規模優勢</span>
+          <h3>Gemini：通路能力非常強</h3>
+          <p>Gemini App 月活9.5億、日活年增3倍；模型API每分鐘處理約220億tokens，近九成 Fortune 100 使用 Gemini Enterprise。</p>
+        </div>
+        <div class="item">
+          <span class="tag watch">需觀察</span>
+          <h3>前沿模型：3.5 Pro 仍在測試</h3>
+          <p>Google 的產品滲透速度很快，但最前沿模型的發布節奏仍有疑問。公司已啟動 Gemini 4 的大型預訓練。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eps">
+      <h2>EPS 為什麼「漂亮但不乾淨」？</h2>
+      <div class="compare">
+        <div class="item">
+          <span class="tag good">帳面數字</span>
+          <h3>GAAP EPS：9.11美元</h3>
+          <p>表面上非常亮眼。</p>
+        </div>
+        <div class="item">
+          <span class="tag watch">核心觀察</span>
+          <h3>扣除股權評價利益：約2.85美元</h3>
+          <p>略低於市場普遍預期約2.88至2.89美元。</p>
+        </div>
+      </div>
+      <p>本季股權投資評價利益約990億美元，替每股盈餘增加約6.26美元。因此評估本業時，應優先看營業利益、營運現金流與自由現金流。</p>
+    </section>
+
+    <section class="section" id="capex">
+      <h2>CapEx 才是盤後下跌的核心</h2>
+      <div class="item" style="background:var(--soft-amber);border-color:#efd4aa">
+        <h3>2026 年 CapEx 指引：1,950億～2,050億美元</h3>
+        <p>相較原先1,800億～1,900億美元再度上修；公司也表示2027年仍將顯著增加。</p>
+      </div>
+      <p>Google 的問題不是「要不要花」，而是「花得多快、回收得多快」。Cloud 與 Backlog 已證明需求存在，但仍需證明折舊、電力、維運與融資成本不會吃掉太多回報。</p>
+    </section>
+
+    <section class="section" id="corrections">
+      <h2>原始觀點還要補上的三件事</h2>
+      <div class="grid">
+        <div class="item">
+          <span class="tag risk">修正 1</span>
+          <h3>不是「未來可能發股或發債」，而是已經發生</h3>
+          <p>第二季 Alphabet 已透過普通股、強制可轉換特別股募得淨額496億美元，並發行公司債淨募資203億美元；另設有最高400億美元的 ATM 發股計畫。</p>
+        </div>
+        <div class="item">
+          <span class="tag watch">修正 2</span>
+          <h3>資產負債表仍強，但不再是過去的輕資產公司</h3>
+          <p>現金、約當現金與有價證券約2,424.7億美元，融資能力沒有問題；但長期債務已由2025年底約465億美元升至981.7億美元，利息費用也明顯增加。</p>
+        </div>
+        <div class="item">
+          <span class="tag watch">修正 3</span>
+          <h3>Backlog 不是「保證獲利的保險箱」</h3>
+          <p>5,140億美元代表尚未認列的合約承諾與強勁需求，但仍受交付速度、客戶實際使用量、合約期間、價格競爭與成本結構影響。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="investment">
+      <h2>投資人應該怎麼解讀？</h2>
+      <div class="quote">AI 需求已經獲得驗證，AI 資本效率仍待驗證。</div>
+      <ul>
+        <li><strong>對 Alphabet：</strong>不是壞財報，而是估值模型必須加入更高 CapEx、折舊、融資與自由現金流壓力。</li>
+        <li><strong>對供應鏈：</strong>CapEx 上修持續驗證 HBM、晶圓代工、先進封裝、網通、光通訊、電源、液冷與設備需求。</li>
+        <li><strong>但不是所有「賣鏟子」都能買：</strong>還要看技術門檻、訂單能見度、毛利率、客戶集中度與目前估值。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="track">
+      <h2>接下來只要追這六個指標</h2>
+      <div class="track">
+        <div class="row"><div><strong>Cloud 成長與利益率</strong><div class="small">高成長能否維持，且獲利率不要被價格戰與成本反噬。</div></div></div>
+        <div class="row"><div><strong>Backlog 轉營收速度</strong><div class="small">訂單是否按期交付並轉成實際收入。</div></div></div>
+        <div class="row"><div><strong>CapEx／營運現金流比率</strong><div class="small">何時由超過100%逐步回落。</div></div></div>
+        <div class="row"><div><strong>自由現金流何時轉正</strong><div class="small">單季負值是短暫建設高峰，還是新常態。</div></div></div>
+        <div class="row"><div><strong>債務與利息費用</strong><div class="small">外部融資擴張是否開始侵蝕每股價值。</div></div></div>
+        <div class="row"><div><strong>Gemini 的付費與單位經濟</strong><div class="small">不只看用戶與 tokens，還要看付費率、收入與推論成本。</div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="conclusion">
+      <h2>最後結論</h2>
+      <p><strong>KP 說「底氣仍在」，我同意；但要多加一句：</strong></p>
+      <div class="quote">Google 撐得住，不等於目前的投資報酬率已經獲得證明。</div>
+      <p>這份財報代表 Google 正由「低資本需求的廣告印鈔機」，逐漸變成需要持續蓋資料中心、買晶片、發債與募資的 AI 基礎設施巨頭。未來股價的關鍵，不只是哪個模型最好，而是誰能最早把龐大 CapEx 轉成穩定、可持續的現金流。</p>
+    </section>
+
+    <section class="section" id="sources">
+      <h2>資料來源與查核說明</h2>
+      <details open>
+        <summary>主要資料來源</summary>
+        <ul class="source-list">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000066/googexhibit991q22026.htm" target="_blank" rel="noopener">Alphabet 2026 Q2 官方財報與 SEC Exhibit 99.1</a></li>
+          <li><a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/" target="_blank" rel="noopener">Google CEO：2026 Q2 財報電話會重點</a></li>
+          <li><a href="https://www.reuters.com/business/google-quarterly-cloud-revenue-growth-beats-expectations-2026-07-22/" target="_blank" rel="noopener">Reuters：Cloud、CapEx 與盤後市場反應</a></li>
+          <li><a href="https://www.ft.com/content/b02f972c-c764-4006-9377-42563d9d5530" target="_blank" rel="noopener">Financial Times：上市後首次單季負自由現金流</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>口徑與限制</summary>
+        <p class="small">金額均以美元計。自由現金流採 Alphabet 定義：營運現金流減購置不動產與設備。市場預期因資料商與統計時間不同，可能有小幅差異。本頁為財報教育與投資邏輯整理，不構成買賣建議。</p>
+      </details>
+    </section>
+
+    <div class="disclaimer">科技人文整理｜公開資料查核版｜內容可分享，請保留來源與日期</div>
+  </main>
+
+  <nav class="bottom" aria-label="快速操作">
+    <div class="bottom-inner">
+      <a class="btn" href="#numbers">關鍵數字</a>
+      <a class="btn" href="#conclusion">看結論</a>
+      <button class="btn primary" id="shareBtn" type="button">分享網頁</button>
+    </div>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite">網址已複製</div>
+
+  <script>
+    const shareBtn = document.getElementById('shareBtn');
+    const toast = document.getElementById('toast');
+    const showToast = (text='網址已複製') => {
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    };
+    shareBtn.addEventListener('click', async () => {
+      const data = {
+        title: 'Google 2026 Q2 財報快速點評',
+        text: 'Google AI 賺到錢了，但現金流先變難看：看懂 Cloud、CapEx 與自由現金流。',
+        url: location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(data);
+        } else {
+          await navigator.clipboard.writeText(location.href);
+          showToast();
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          try { await navigator.clipboard.writeText(location.href); showToast(); }
+          catch (_) { showToast('請長按網址複製'); }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
